@@ -1,0 +1,310 @@
+{
+  "info": {
+    "name": "PW-P-LAB-MOVIES - API de Autores e Livros",
+    "description": "API RESTful com autenticação JWT para gerenciar autores e livros",
+    "version": "1.0.0",
+    "baseUrl": "http://localhost:3000"
+  },
+  "auth": {
+    "type": "bearer",
+    "bears": []
+  },
+  "item": [
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "Signup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@example.com\", \"password\": \"senhaSegura123\", \"name\": \"João Silva\"}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/signup",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["auth", "signup"]
+            }
+          }
+        },
+        {
+          "name": "Signin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"test@example.com\", \"password\": \"senhaSegura123\"}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/signin",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["auth", "signin"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Autores",
+      "item": [
+        {
+          "name": "Listar Autores",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4242/authors",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4242",
+              "path": ["authors"]
+            }
+          }
+        },
+        {
+          "name": "Obter Autor por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4242/authors/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4242",
+              "path": ["authors", "1"]
+            }
+          }
+        },
+        {
+          "name": "Criar Autor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Novo Autor\", \"nationality\": \"Portugal\", \"birthYear\": 1990}"
+            },
+            "url": {
+              "raw": "http://localhost:4242/authors",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4242",
+              "path": ["authors"]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Autor",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Nome Atualizado\", \"nationality\": \"Portugal\", \"birthYear\": 1992}"
+            },
+            "url": {
+              "raw": "http://localhost:4242/authors/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4242",
+              "path": ["authors", "1"]
+            }
+          }
+        },
+        {
+          "name": "Remover Autor",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4242/authors/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4242",
+              "path": ["authors", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Livros",
+      "item": [
+        {
+          "name": "Listar Livros",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4242/books",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4242",
+              "path": ["books"]
+            }
+          }
+        },
+        {
+          "name": "Obter Livro por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4242/books/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4242",
+              "path": ["books", "1"]
+            }
+          }
+        },
+        {
+          "name": "Criar Livro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Novo Livro\", \"year\": 2024, \"genre\": \"Ficção\", \"authorId\": 1}"
+            },
+            "url": {
+              "raw": "http://localhost:4242/books",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4242",
+              "path": ["books"]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Livro",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Título Atualizado\", \"year\": 2025, \"genre\": \"Ficção Científica\", \"authorId\": 1}"
+            },
+            "url": {
+              "raw": "http://localhost:4242/books/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4242",
+              "path": ["books", "1"]
+            }
+          }
+        },
+        {
+          "name": "Remover Livro",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4242/books/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4242",
+              "path": ["books", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["health"]
+        }
+      }
+    }
+  ]
+}
